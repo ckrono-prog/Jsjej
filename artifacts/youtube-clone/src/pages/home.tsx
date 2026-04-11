@@ -41,6 +41,7 @@ export default function Home() {
 
   const { measureRef } = useInfiniteScroll({
     hasMore: data?.hasMore ?? false,
+    isLoading: isFetching,
     onLoadMore: () => setPage((p) => p + 1),
   });
 

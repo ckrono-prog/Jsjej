@@ -40,10 +40,10 @@ export default function Watch() {
         {/* Video Player */}
         <div className="aspect-video w-full bg-black md:rounded-xl overflow-hidden mb-4 relative z-0">
           <iframe
-            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1`}
+            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
             title={video.title}
             className="absolute top-0 left-0 w-full h-full border-0"
-            allow="autoplay; encrypted-media; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           ></iframe>
         </div>

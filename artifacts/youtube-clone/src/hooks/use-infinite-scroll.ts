@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 
 interface UseInfiniteScrollOptions {
   hasMore: boolean;
+  isLoading: boolean;
   onLoadMore: () => void;
   rootMargin?: string;
   threshold?: number;
@@ -9,37 +10,41 @@ interface UseInfiniteScrollOptions {
 
 export function useInfiniteScroll({
   hasMore,
+  isLoading,
   onLoadMore,
-  rootMargin = '400px',
+  rootMargin = '100px',
   threshold = 0,
 }: UseInfiniteScrollOptions) {
-  const [isIntersecting, setIsIntersecting] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
-  
+  const hasMoreRef = useRef(hasMore);
+  const isLoadingRef = useRef(isLoading);
   const onLoadMoreRef = useRef(onLoadMore);
+
+  hasMoreRef.current = hasMore;
+  isLoadingRef.current = isLoading;
   onLoadMoreRef.current = onLoadMore;
 
   const measureRef = useCallback(
     (node: HTMLElement | null) => {
       if (observerRef.current) {
         observerRef.current.disconnect();
+        observerRef.current = null;
       }
 
-      if (node) {
-        observerRef.current = new IntersectionObserver(
-          ([entry]) => {
-            setIsIntersecting(entry.isIntersecting);
-            if (entry.isIntersecting && hasMore) {
-              onLoadMoreRef.current();
-            }
-          },
-          { rootMargin, threshold }
-        );
+      if (!node) return;
 
-        observerRef.current.observe(node);
-      }
+      observerRef.current = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && hasMoreRef.current && !isLoadingRef.current) {
+            onLoadMoreRef.current();
+          }
+        },
+        { rootMargin, threshold }
+      );
+
+      observerRef.current.observe(node);
     },
-    [hasMore, rootMargin, threshold]
+    [rootMargin, threshold]
   );
 
   useEffect(() => {
@@ -50,5 +55,5 @@ export function useInfiniteScroll({
     };
   }, []);
 
-  return { measureRef, isIntersecting };
+  return { measureRef };
 }

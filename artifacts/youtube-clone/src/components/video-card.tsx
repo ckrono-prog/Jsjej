@@ -16,10 +16,21 @@ export function VideoCard({ video, className = "", index = 0 }: VideoCardProps) 
     <Link href={`/watch/${video.youtubeId}`} className={`group flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both ${className}`} style={{ animationDelay }}>
       <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-muted">
         <img
-          src={video.thumbnailUrl}
+          src={video.thumbnailUrl || `https://i.ytimg.com/vi/${video.youtubeId}/mqdefault.jpg`}
           alt={video.title}
           className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
+          onError={(e) => {
+            const img = e.currentTarget;
+            const ytId = video.youtubeId;
+            if (img.src.includes("hqdefault")) {
+              img.src = `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`;
+            } else if (img.src.includes("mqdefault")) {
+              img.src = `https://i.ytimg.com/vi/${ytId}/sddefault.jpg`;
+            } else if (img.src.includes("sddefault")) {
+              img.src = `https://i.ytimg.com/vi/${ytId}/default.jpg`;
+            }
+          }}
         />
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div className="h-12 w-12 rounded-full bg-primary/90 flex items-center justify-center text-white backdrop-blur-sm scale-75 group-hover:scale-100 transition-transform duration-300">
