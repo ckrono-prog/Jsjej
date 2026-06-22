@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { formatTimeAgo, formatViewCount } from "@/lib/utils";
-import type { Video } from "@workspace/api-client-react/src/generated/api.schemas";
+import type { Video } from "@workspace/api-client-react";
 import { Play } from "lucide-react";
 
 interface VideoCardProps {

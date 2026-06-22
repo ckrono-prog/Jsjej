@@ -245,6 +245,7 @@ export async function searchYouTubeVideos(
           return (ct?.["continuationCommand"] as Record<string, unknown>)?.["token"] as string | undefined;
         }
       }
+      return undefined;
     })();
 
     const videos = extractVideosFromContents(contents).slice(0, maxResults);
@@ -302,7 +303,10 @@ export async function fetchTrendingVideos(
       }
     } else {
       const tabs = data["contents"]?.["twoColumnBrowseResultsRenderer"]?.["tabs"] as Array<Record<string, unknown>>;
-      const tabContent = tabs?.[0]?.["tabRenderer"]?.["content"]?.["sectionListRenderer"]?.["contents"] as unknown[];
+      const tabRenderer = tabs?.[0]?.["tabRenderer"] as Record<string, unknown> | undefined;
+      const tabRendererContent = tabRenderer?.["content"] as Record<string, unknown> | undefined;
+      const sectionListRenderer = tabRendererContent?.["sectionListRenderer"] as Record<string, unknown> | undefined;
+      const tabContent = sectionListRenderer?.["contents"] as unknown[] | undefined;
       contents = tabContent ?? [];
     }
 

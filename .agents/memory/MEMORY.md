@@ -1,0 +1,2 @@
+- [yt-dlp path](ytdlp-path.md) — yt-dlp installed at workspace root `.pythonlibs/bin/yt-dlp`; api-server cwd is `artifacts/api-server`, so path must go `../../.pythonlibs/bin/yt-dlp`
+- [api-zod duplicate export fix](api-zod-fix.md) — `lib/api-zod/src/index.ts` must only export from `./generated/api`; the `./generated/types` export causes duplicate `GetRelatedVideosParams` TS2308 error
